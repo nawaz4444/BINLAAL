@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+
+    /* Hide everything */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only the printable area */
+    .printable-area,
+    .printable-area * {
+        visibility: visible;
+    }
+
+    @page {
+        margin: 10mm;
+    }
+
+    /* Ensure the printable area is centered and takes natural page margins */
+    .printable-area {
+        position: relative;
+        margin: 0 auto !important;
+        width: auto !important;
+        max-width: 100%;
+    }
+
+    /* Optional: hide things with .no-print specifically */
+    .no-print {
+        display: none !important;
+    }
+}
