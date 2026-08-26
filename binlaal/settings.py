@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ SECRET_KEY = 'django-insecure--dn-!34v=ggh225*rph9q1dui9%jtwoliw0f&pnp%=-a(*2!6q
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]  # Allow all hosts — restrict in production
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')  # Set in Railway env vars
 
 
 # Application definition
@@ -123,9 +124,12 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # CORS CONFIGURATION
+_extra_cors = os.environ.get('CORS_ALLOWED_ORIGINS', '').split(',')
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:80",
     "http://localhost",
-]
+    "https://inventory.binlaalcollection.com",
+    "http://inventory.binlaalcollection.com",
+] + [o for o in _extra_cors if o]

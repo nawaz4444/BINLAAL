@@ -1,8 +1,10 @@
 import axios from 'axios';
 
 // Base API configuration
+// In development: uses VITE_API_URL from .env.local (defaults to localhost)
+// In production: uses VITE_API_URL set during build (Railway backend URL)
 const api = axios.create({
-    baseURL: 'http://127.0.0.1:8000/api/',
+    baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/',
     headers: {
         'Content-Type': 'application/json',
     },
