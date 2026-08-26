@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure--dn-!34v=ggh225*rph9q1dui9%jtwoliw0f&pnp%=-a(*2!6q
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]  # Allow all hosts — restrict in production
 
 
 # Application definition
@@ -119,10 +119,13 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # CORS CONFIGURATION
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:80",
+    "http://localhost",
 ]

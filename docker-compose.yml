@@ -1,0 +1,34 @@
+services:
+
+  # ─── Django Backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: binlaal_backend
+    volumes:
+      # Mount source for live reload during development
+      - .:/app
+      # Persist the SQLite database outside the container
+      - sqlite_data:/app/db.sqlite3
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=binlaal.settings
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  # ─── React/Vite Frontend ────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: binlaal_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
