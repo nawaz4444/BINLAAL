@@ -1,10 +1,9 @@
 import axios from 'axios';
 
 // Base API configuration
-// In development: uses VITE_API_URL from .env.local (defaults to localhost)
-// In production: uses VITE_API_URL set during build (Railway backend URL)
+// Uses relative URL — works for both local dev (via vite proxy) and production (same domain on cPanel)
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/',
+    baseURL: import.meta.env.VITE_API_URL || '/api/',
     headers: {
         'Content-Type': 'application/json',
     },
