@@ -9,8 +9,8 @@ services:
     volumes:
       # Mount source for live reload during development
       - .:/app
-      # Persist the SQLite database outside the container
-      - sqlite_data:/app/db.sqlite3
+      # Persist the SQLite database in a directory volume (volumes must be dirs)
+      - sqlite_data:/app/data
     ports:
       - "8000:8000"
     environment:
