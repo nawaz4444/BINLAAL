@@ -10,3 +10,9 @@ __pycache__/
 
 # Django database
 db.sqlite3
+
+# Build outputs (generated on server by .cpanel.yml)
+staticfiles/
+frontend/dist/
+frontend/node_modules/
+
