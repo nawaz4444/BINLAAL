@@ -20,10 +20,14 @@ RUN pip install --no-cache-dir --upgrade pip \
 # Copy project source
 COPY . .
 
-# Collect static files
+# Create the data directory for SQLite persistence
+RUN mkdir -p /app/data
+
+# Collect static files (ignore errors if no static files configured)
 RUN python manage.py collectstatic --noinput || true
 
 EXPOSE 8000
 
-# Run migrations then start the dev server
-CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+# Run migrations then start gunicorn (production WSGI server)
+# Railway injects PORT automatically — gunicorn binds to it
+CMD ["sh", "-c", "python manage.py migrate && gunicorn binlaal.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --timeout 120"]
