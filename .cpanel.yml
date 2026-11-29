@@ -4,6 +4,10 @@ deployment:
     - export DEPLOYPATH=/home/binlaalc/inventory.binlaalcollection.com
     - export SRC=/home/binlaalc/repositories/BINLAAL
     - export VENV=/home/binlaalc/virtualenv/inventory.binlaalcollection.com/3.11/bin
+    # Pull the latest commit so an API-triggered deploy always ships newest code.
+    # (|| true so a transient fetch issue never aborts the whole deploy.)
+    - git -C $SRC fetch origin main || true
+    - git -C $SRC reset --hard origin/main || true
     # Sync the checked-out repo into the live docroot using cp (always present).
     # -T merges each source dir INTO the existing docroot dir (no nested copy),
     # preserving the production DB (data/) and frontend/node_modules, which the
@@ -14,6 +18,7 @@ deployment:
     - /bin/cp -f $SRC/manage.py $SRC/passenger_wsgi.py $SRC/requirements.txt $DEPLOYPATH/
     - $VENV/pip install -r $DEPLOYPATH/requirements.txt --quiet
     - $VENV/python $DEPLOYPATH/manage.py migrate --noinput
+    - $VENV/python $DEPLOYPATH/manage.py ensure_shop_user
     - $VENV/python $DEPLOYPATH/manage.py collectstatic --noinput
     # Restart the Passenger app so backend changes take effect
     - /bin/mkdir -p $DEPLOYPATH/tmp

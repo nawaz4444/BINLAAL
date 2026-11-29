@@ -9,6 +9,42 @@ const api = axios.create({
     },
 });
 
+const TOKEN_KEY = 'binlaal_token';
+
+// Attach the saved auth token to every request.
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (token) {
+        config.headers.Authorization = `Token ${token}`;
+    }
+    return config;
+});
+
+// If the token is missing/expired, bounce to the login page.
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response && error.response.status === 401) {
+            localStorage.removeItem(TOKEN_KEY);
+            if (window.location.pathname !== '/login') {
+                window.location.assign('/login');
+            }
+        }
+        return Promise.reject(error);
+    }
+);
+
+// Auth Service
+export const authApi = {
+    login: (username, password) => api.post('login/', { username, password }),
+    logout: () => api.post('logout/'),
+    me: () => api.get('me/'),
+    getToken: () => localStorage.getItem(TOKEN_KEY),
+    setToken: (t) => localStorage.setItem(TOKEN_KEY, t),
+    clearToken: () => localStorage.removeItem(TOKEN_KEY),
+    isLoggedIn: () => !!localStorage.getItem(TOKEN_KEY),
+};
+
 // Brands Service
 export const brandApi = {
     getAll: () => api.get('brands/'),
