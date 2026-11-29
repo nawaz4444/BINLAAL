@@ -2,10 +2,16 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/binlaalc/inventory.binlaalcollection.com
+    - export SRC=/home/binlaalc/repositories/BINLAAL
     - export VENV=/home/binlaalc/virtualenv/inventory.binlaalcollection.com/3.11/bin
-    # Sync the checked-out repo into the live docroot.
-    # Preserve the production DB (data/), the server virtualenv, and node_modules.
-    - /usr/bin/rsync -a --exclude='.git' --exclude='data' --exclude='venv' --exclude='node_modules' /home/binlaalc/repositories/BINLAAL/ $DEPLOYPATH/
+    # Sync the checked-out repo into the live docroot using cp (always present).
+    # -T merges each source dir INTO the existing docroot dir (no nested copy),
+    # preserving the production DB (data/) and frontend/node_modules, which the
+    # repo does not contain.
+    - /bin/cp -aTf $SRC/binlaal $DEPLOYPATH/binlaal
+    - /bin/cp -aTf $SRC/store_api $DEPLOYPATH/store_api
+    - /bin/cp -aTf $SRC/frontend $DEPLOYPATH/frontend
+    - /bin/cp -f $SRC/manage.py $SRC/passenger_wsgi.py $SRC/requirements.txt $DEPLOYPATH/
     - $VENV/pip install -r $DEPLOYPATH/requirements.txt --quiet
     - $VENV/python $DEPLOYPATH/manage.py migrate --noinput
     - $VENV/python $DEPLOYPATH/manage.py collectstatic --noinput
