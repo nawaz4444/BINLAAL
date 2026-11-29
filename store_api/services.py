@@ -1,6 +1,7 @@
 from django.db import transaction
 from django.db.models import Sum, F
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 from decimal import Decimal
 from .models import Product, Invoice, InvoiceItem, SupplierTransaction, ReturnExchange, Expense
 
@@ -11,10 +12,11 @@ class InventoryService:
         Creates an invoice and automatically deducts stock safely.
         """
         items_data = data.pop('items')
+        initial_total = data.pop('total_amount', Decimal('0.00'))
         
         with transaction.atomic():
             # 1. Create Invoice Header
-            invoice = Invoice.objects.create(**data)
+            invoice = Invoice.objects.create(total_amount=initial_total, **data)
             
             calculated_total = Decimal(0)
             
@@ -44,9 +46,10 @@ class InventoryService:
                     price_at_sale=product.sale_price
                 )
             
-            # 6. Verify Totals
-            # Ensure the frontend sent the correct total (Safety check)
-            # You can also just override total_amount here if you prefer backend calculation.
+            # 6. Set Final Total
+            discount = Decimal(str(invoice.discount_amount or 0))
+            invoice.total_amount = max(Decimal('0.00'), calculated_total - discount)
+            invoice.save(update_fields=['total_amount'])
             return invoice
 
     @staticmethod

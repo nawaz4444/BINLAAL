@@ -11,8 +11,12 @@ __pycache__/
 # Django database
 db.sqlite3
 
-# Build outputs (generated on server by .cpanel.yml)
+# Build outputs
+# NOTE: frontend/dist IS committed — cPanel has no Node/npm build step, so the
+# pre-built Vite bundle must be shipped via git. Rebuild with `npm run build`.
 staticfiles/
-frontend/dist/
 frontend/node_modules/
+
+# Local archives
+*.zip
 

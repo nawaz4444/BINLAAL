@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# dist IS committed — cPanel has no npm build step; ship the pre-built Vite bundle
 dist-ssr
 *.local
 

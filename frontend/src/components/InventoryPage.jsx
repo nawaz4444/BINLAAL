@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { productApi } from '../api';
 import { FaPlus, FaSearch } from 'react-icons/fa';
 import AddStockModal from '../components/AddStockModal';
 
@@ -11,7 +11,7 @@ const InventoryPage = () => {
     // Fetch data from Django
     const fetchProducts = async () => {
         try {
-            const response = await axios.get('http://127.0.0.1:8000/api/products/');
+            const response = await productApi.getAll();
             setProducts(response.data);
             setLoading(false);
         } catch (error) {

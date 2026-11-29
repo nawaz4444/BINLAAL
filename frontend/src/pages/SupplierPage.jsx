@@ -47,7 +47,11 @@ const SupplierPage = () => {
             setFormData({ name: '', phone: '', address: '' });
             fetchSuppliers();
         } catch (error) {
-            alert("Failed to add supplier");
+            console.error("Error adding supplier:", error);
+            const msg = error.response?.data 
+                ? (typeof error.response.data === 'object' ? JSON.stringify(error.response.data) : error.response.data)
+                : error.message;
+            alert("Failed to add supplier: " + msg);
         }
     };
 
@@ -70,7 +74,11 @@ const SupplierPage = () => {
             });
             fetchSuppliers(); // Refresh balances
         } catch (error) {
-            alert("Transaction failed");
+            console.error("Transaction failed:", error);
+            const msg = error.response?.data 
+                ? (typeof error.response.data === 'object' ? JSON.stringify(error.response.data) : error.response.data)
+                : error.message;
+            alert("Transaction failed: " + msg);
         }
     };
 

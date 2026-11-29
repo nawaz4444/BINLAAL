@@ -21,10 +21,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure--dn-!34v=ggh225*rph9q1dui9%jtwoliw0f&pnp%=-a(*2!6q'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure--dn-!34v=ggh225*rph9q1dui9%jtwoliw0f&pnp%=-a(*2!6q')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 't')
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')  # Set in Railway env vars
 
@@ -78,10 +78,14 @@ WSGI_APPLICATION = 'binlaal.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# Ensure the SQLite data directory exists (gitignored db + fresh cPanel checkouts)
+DB_DIR = BASE_DIR / 'data'
+DB_DIR.mkdir(parents=True, exist_ok=True)
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'data' / 'db.sqlite3',
+        'NAME': DB_DIR / 'db.sqlite3',
     }
 }
 

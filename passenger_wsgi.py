@@ -2,7 +2,8 @@ import sys
 import os
 
 # Add the project directory to the Python path
-sys.path.insert(0, os.path.dirname(__file__))
+BASE_DIR = os.path.dirname(__file__)
+sys.path.insert(0, BASE_DIR)
 
 # Set Django settings module
 os.environ['DJANGO_SETTINGS_MODULE'] = 'binlaal.settings'
