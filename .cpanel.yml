@@ -2,7 +2,13 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/binlaalc/inventory.binlaalcollection.com
-    - /home/binlaalc/virtualenv/inventory.binlaalcollection.com/3.11/bin/pip install -r $DEPLOYPATH/requirements.txt --quiet
-    - /home/binlaalc/virtualenv/inventory.binlaalcollection.com/3.11/bin/python $DEPLOYPATH/manage.py migrate --noinput
-    - /home/binlaalc/virtualenv/inventory.binlaalcollection.com/3.11/bin/python $DEPLOYPATH/manage.py collectstatic --noinput
-
+    - export VENV=/home/binlaalc/virtualenv/inventory.binlaalcollection.com/3.11/bin
+    # Sync the checked-out repo into the live docroot.
+    # Preserve the production DB (data/), the server virtualenv, and node_modules.
+    - /usr/bin/rsync -a --exclude='.git' --exclude='data' --exclude='venv' --exclude='node_modules' /home/binlaalc/repositories/BINLAAL/ $DEPLOYPATH/
+    - $VENV/pip install -r $DEPLOYPATH/requirements.txt --quiet
+    - $VENV/python $DEPLOYPATH/manage.py migrate --noinput
+    - $VENV/python $DEPLOYPATH/manage.py collectstatic --noinput
+    # Restart the Passenger app so backend changes take effect
+    - /bin/mkdir -p $DEPLOYPATH/tmp
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt
